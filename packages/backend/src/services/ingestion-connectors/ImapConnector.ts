@@ -10,6 +10,7 @@ import { ImapFlow } from 'imapflow';
 import { simpleParser, ParsedMail, Attachment, AddressObject, Headers } from 'mailparser';
 import { logger } from '../../config/logger';
 import { getThreadId } from './helpers/utils';
+import { LogError } from 'concurrently';
 
 export class ImapConnector implements IEmailConnector {
 	private client: ImapFlow;
@@ -145,6 +146,7 @@ export class ImapConnector implements IEmailConnector {
 		userEmail: string,
 		syncState?: SyncState | null
 	): AsyncGenerator<EmailObject | null> {
+
 		// list all mailboxes first
 		const mailboxes = await this.withRetry(async () => await this.client.list());
 		await this.disconnect();

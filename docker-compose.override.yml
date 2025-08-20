@@ -1,0 +1,26 @@
+services:
+  open-archiver:
+    build:
+      target: development
+    entrypoint: []
+    volumes:
+      - .:/app
+      - ./docker/data/open-archiver:/var/data/open-archiver
+
+  postgres:
+    volumes:
+      - ./docker/data/postgresql:/var/lib/postgresql
+#    ports:
+#      - '5432:5432'
+
+  valkey:
+    volumes:
+      - ./docker/data/valkey:/data
+  #    ports:
+  #      - '6379:6379'
+
+  meilisearch:
+    volumes:
+      - ./docker/data/valkey:/meili_data
+#    ports:
+#      - '7700:7700'

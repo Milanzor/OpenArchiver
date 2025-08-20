@@ -2,7 +2,10 @@
 	"name": "open-archiver",
 	"private": true,
 	"scripts": {
-		"dev": "dotenv -- pnpm --filter \"./packages/*\" --parallel dev",
+        "dev:frontend": "dotenv -- pnpm --filter @open-archiver/frontend dev",
+        "dev:backend": "dotenv -- pnpm --filter @open-archiver/backend dev",
+        "dev": "dotenv -- concurrently --kill-others \"pnpm dev:frontend\" \"pnpm dev:backend\" \"pnpm dev:workers\"",
+        "dev:workers": "dotenv -- concurrently \"pnpm --filter @open-archiver/backend dev:workers\" \"pnpm --filter @open-archiver/frontend dev\"",
 		"build": "pnpm --filter \"./packages/*\" build",
 		"start": "dotenv -- pnpm --filter \"./packages/*\" --parallel start",
 		"start:workers": "dotenv -- concurrently \"pnpm --filter @open-archiver/backend start:ingestion-worker\" \"pnpm --filter @open-archiver/backend start:indexing-worker\" \"pnpm --filter @open-archiver/backend start:sync-scheduler\"",

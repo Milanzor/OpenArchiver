@@ -1,0 +1,7 @@
+#!/bin/sh
+
+# If @1 is empty, run pnpm dev
+if [ -z "$1" ]; then
+  set -- pnpm dev
+fi
+docker compose exec -T open-archiver "$@"

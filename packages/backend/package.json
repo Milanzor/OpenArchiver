@@ -5,6 +5,7 @@
 	"main": "dist/index.js",
 	"scripts": {
 		"dev": "ts-node-dev --respawn --transpile-only src/index.ts ",
+        "dev:workers": "concurrently \"pnpm start:ingestion-worker:dev\" \"pnpm start:indexing-worker:dev\" \"pnpm start:sync-scheduler:dev\"",
 		"build": "tsc",
 		"start": "node dist/index.js",
 		"start:ingestion-worker": "node dist/workers/ingestion.worker.js",

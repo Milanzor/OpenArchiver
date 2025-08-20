@@ -7,9 +7,9 @@ dist
 
 #Meilisearch
 **/meili_data/
-
-# PNPM
+docker/data
 pnpm-debug.log
+.pnpm-store
 
 # IDE
 .vscode

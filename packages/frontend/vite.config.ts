@@ -8,6 +8,7 @@ dotenv.config();
 export default defineConfig({
 	plugins: [tailwindcss(), sveltekit()],
 	server: {
+		host: true,
 		port: Number(process.env.PORT_FRONTEND) || 3000,
 		proxy: {
 			'/api': {
