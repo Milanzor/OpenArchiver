@@ -6,7 +6,8 @@ services:
     volumes:
       - .:/app
       - ./docker/data/open-archiver:/var/data/open-archiver
-
+#    ports:
+#      - '4000:4000' # Backend
   postgres:
     volumes:
       - ./docker/data/postgresql:/var/lib/postgresql

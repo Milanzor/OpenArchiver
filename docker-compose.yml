@@ -9,7 +9,6 @@ services:
     restart: unless-stopped
     ports:
       - '3000:3000' # Frontend
-      - '4000:4000' # Backend
     env_file:
       - .env
     volumes:
